@@ -412,6 +412,11 @@ supp_fig3 <- ggplot(total, aes(x= Time, y=mean, group=Treatment, color=Treatment
 supp_fig3
 
 ##### Figure 2 ##### Trends in species richness ########
+model_pre <- gls(SR_native ~ Time + Intervention + Post.intervention.time + Intervention.2 + Post.intervention.2.time,
+              data = org.plot4,
+              correlation = corAR1(form = ~Time|Block/Plot))
+summary(model_pre)
+
 ### Combining ambient and drought
 plot_dat1 <- amam ## Change amam with amin, dram, or drin for all four panels
 plot_dat2 <- dram
@@ -511,6 +516,12 @@ model1 <- gls(bope.perc ~ Drought + Time + Intervention + Post.intervention.time
               data = res,
               correlation = corAR1(form = ~Time|Block/Plot))
 summary(model1) # Add post.intervention.times from the previous times to get total rates
+
+#Imperata increase (Imperata accumulation increased to near its maximum level at 83% before the first fire regardless of drought (value = 15% per year, t= 10.13, df= 360, p < 0. 001) and remained near that level despite a shapr, temporary decline immediately after the first fire ( value = -135.05 per year, t = -7.44, df = 360, p < 0 .001))
+model2 <- gls(imcy.perc ~ Drought + Time + Intervention + Post.intervention.time + Intervention.2 + Post.intervention.2.time,
+              data = inv,
+              correlation = corAR1(form = ~Time|Block/Plot))
+summary(model2) # Add post.intervention.times from the previous times to get total rates
 
 plot_dat <- amam #Change to amin, dram, or drin for the other panels
 
